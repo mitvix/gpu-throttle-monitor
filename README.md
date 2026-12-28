@@ -1,52 +1,50 @@
 # gpu-throttle-monitor
 
-Monitor de throttling de GPUs NVIDIA em Rust, com interface gráfica (eframe + egui). A aplicação coleta dados de `nvidia-smi`, detecta estados de throttle (temperatura, energia, clocks, etc.) e exibe os resultados em uma UI em tempo real.
+NVIDIA GPU throttling monitor written in Rust, with a graphical interface (eframe + egui). The application collects data from `nvidia-smi`, detects throttling states (temperature, power, clocks, etc.) and displays the results in a real-time UI.
 
-## Características
+## Features
 
-- **Interface gráfica nativa** em Rust com `eframe`/`egui` (sem dependências externas além do `eframe`).
-- **Duas fontes de dados** via `nvidia-smi`:
-  - `perf_collector`: coleta de performance (`nvidia-smi -q -d PERFORMANCE -l 2`), com parsing de telemetria.
-  - `query_collector`: coleta complementar via `--query-gpu` (campos como temperatura, energia, clocks, estado de cada GPU), com suporte a degadação de campos.
-- **Múltiplas GPUs** suportadas, com ordenação e identificação por chave canônica.
-- **Painel de logs** (`log_panel`), **banner** (`banner`), **cartões de GPU** (`gpu_card`), **coluna de telemetria** (`telemetry_column`) e **coluna de motivos** (`reasons_column`).
-- **Redesenha a cada 2 segundos** (via `request_repaint_after`), sem busy-loop de CPU.
-- **Tratamento de inicialização tardia** do `nvidia-smi`: a GUI abre mesmo sem dados/sem GPU.
+- **Native graphical interface** in Rust with `eframe`/`egui` (no external dependencies other than `eframe`).
+- **Two data sources** via `nvidia-smi`:
+  - `perf_collector`: performance collection (`nvidia-smi -q -d PERFORMANCE -l 2`), with telemetry parsing.
+  - `query_collector`: complementary collection via `--query-gpu` (fields such as temperature, power, clocks, the state of each GPU), with support for field degradation.
+- **Multiple GPUs** supported, with sorting and identification by canonical key.
+- **Log panel** (`log_panel`), **banner** (`banner`), **GPU cards** (`gpu_card`), **telemetry column** (`telemetry_column`) and **reasons column** (`reasons_column`).
+- **Redraw every 2 seconds** (via `request_repaint_after`), with no CPU busy-loop.
+- **Late initialization handling** for `nvidia-smi`: the GUI opens even without data/without a GPU.
 
-## Pré-requisitos
+## Requirements
 
-- Rust (toolchain estável, via `rustup`).
-- `nvidia-smi` da NVIDIA (driver) — **opcional** para rodar; sem GPU a aplicação abre sem dados.
+- Rust (stable toolchain, via `rustup`).
+- `nvidia-smi` from NVIDIA (driver) — **optional** to run it; without a GPU the application opens without data.
 
-## Como compilar
+## How to build
 
-O projeto já inclui um `Cargo.toml` (com `eframe = "0.38"`, compatível com o trait `eframe::App`, cujo método obrigatório é `ui`).
+The project already includes a `Cargo.toml` (with `eframe = "0.38"`, compatible with the `eframe::App` trait, whose mandatory method is `ui`).
 
 ```bash
 # clone
 git clone github.com/mitvix/gpu-throttle-monitor/
 cd gpu-throttle-monitor
 
-# compilar (debug)
+# build (debug)
 cargo build
 
-# compilar (release)
+# build (release)
 cargo build --release
 
-# executar
+# run
 cargo run
 
-# Colocar no path bin (Exige sudors)
+# Install it in the bin path (requires sudo rights)
 sudo cp target/release/gpu-throttle-monitor /usr/local/bin/gpu-throttle-monitor
 ```
 
-## Licença
+## License
 
-Este código é Software Livre e está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
+This code is Free Software and is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Suporte e Garantia
+## Support and Warranty
 
-Nenhum, se encontrar erros, formas melhores de fazer ou bugs, fique a vontade para ajustar.
-Código sintético revisado com Qwen4-35B-A3B-GGUF UD-1Q2_M.
-
-
+None. If you find errors, better ways of doing things or bugs, feel free to fix them.
+Synthetic code reviewed with Qwen4-35B-A3B-GGUF UD-1Q2_M.
