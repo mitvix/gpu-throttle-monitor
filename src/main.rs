@@ -15,6 +15,8 @@
 //! identificacao visual imediata de THERMAL THROTTLING em condicoes extremas.
 //!
 //! Sem unsafe, sem dependencias alem de eframe.
+//! Autor: Alex M.
+//! Repositório: github.com/mitvix/gpu-throttle-monitor/
 //! ============================================================================
 
 #![deny(unsafe_code)]
