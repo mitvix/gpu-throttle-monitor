@@ -38,3 +38,15 @@ cargo run
 
 # Colocar no path bin (Exige sudors)
 sudo cp target/release/gpu-throttle-monitor /usr/local/bin/gpu-throttle-monitor
+```
+
+## Licença
+
+Este código é Software Livre e está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
+
+## Suporte e Garantia
+
+Nenhum, se encontrar erros, formas melhores de fazer ou bugs, fique a vontade para ajustar.
+Código sintético revisado com Qwen4-35B-A3B-GGUF UD-1Q2_M.
+
+
