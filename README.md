@@ -2,6 +2,9 @@
 
 NVIDIA GPU throttling monitor written in Rust, with a graphical interface (eframe + egui). The application collects data from `nvidia-smi`, detects throttling states (temperature, power, clocks, etc.) and displays the results in a real-time UI.
 
+<img width="1457" height="1052" alt="image" src="https://github.com/user-attachments/assets/8c24a736-81b4-491d-8f75-ac7f59c07693" />
+
+
 ## Features
 
 - **Native graphical interface** in Rust with `eframe`/`egui` (no external dependencies other than `eframe`).
